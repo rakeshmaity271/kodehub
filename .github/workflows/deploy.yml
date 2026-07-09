@@ -27,7 +27,8 @@ jobs:
             composer install --no-dev --no-interaction --optimize-autoloader
 
             # Install npm dependencies and build frontend
-            npm install
+            rm -rf node_modules
+            npm install --ignore-scripts
             npm run build || true
 
             # Clear application cache
